@@ -1,0 +1,1056 @@
+{
+ "as_of": "2026-11-23",
+ "recent_weeks": 8,
+ "teams": [
+  {
+   "team": "チームA（安定）",
+   "done": 87,
+   "cycle_days_p50": 4,
+   "cycle_days_p85": 6,
+   "throughput_recent_avg": 3.8,
+   "wip": 3,
+   "wip_oldest_days": 4,
+   "wip_over_p85": 0,
+   "commit_done_rate": 0.99,
+   "added_rate": 0.06,
+   "remaining": 3,
+   "forecast_weeks": {
+    "50": 1,
+    "85": 2,
+    "95": 2
+   },
+   "series": {
+    "cycle_days": [
+     2,
+     5,
+     4,
+     6,
+     4,
+     4,
+     5,
+     6,
+     4,
+     4,
+     3,
+     5,
+     5,
+     5,
+     2,
+     2,
+     6,
+     4,
+     4,
+     6,
+     4,
+     2,
+     3,
+     3,
+     3,
+     3,
+     6,
+     4,
+     3,
+     5,
+     3,
+     5,
+     11,
+     3,
+     4,
+     3,
+     4,
+     2,
+     5,
+     3,
+     5,
+     5,
+     5,
+     2,
+     5,
+     5,
+     2,
+     4,
+     2,
+     3,
+     3,
+     4,
+     6,
+     9,
+     4,
+     3,
+     4,
+     3,
+     6,
+     6,
+     4,
+     5,
+     5,
+     4,
+     2,
+     6,
+     8,
+     3,
+     4,
+     4,
+     3,
+     4,
+     3,
+     6,
+     6,
+     2,
+     3,
+     2,
+     6,
+     3,
+     3,
+     6,
+     6,
+     3,
+     3,
+     6,
+     2
+    ],
+    "weekly_done": [
+     {
+      "week": "2026-06-01",
+      "n": 3
+     },
+     {
+      "week": "2026-06-08",
+      "n": 5
+     },
+     {
+      "week": "2026-06-15",
+      "n": 3
+     },
+     {
+      "week": "2026-06-22",
+      "n": 3
+     },
+     {
+      "week": "2026-06-29",
+      "n": 3
+     },
+     {
+      "week": "2026-07-06",
+      "n": 4
+     },
+     {
+      "week": "2026-07-13",
+      "n": 2
+     },
+     {
+      "week": "2026-07-20",
+      "n": 4
+     },
+     {
+      "week": "2026-07-27",
+      "n": 1
+     },
+     {
+      "week": "2026-08-03",
+      "n": 4
+     },
+     {
+      "week": "2026-08-10",
+      "n": 6
+     },
+     {
+      "week": "2026-08-17",
+      "n": 1
+     },
+     {
+      "week": "2026-08-24",
+      "n": 5
+     },
+     {
+      "week": "2026-08-31",
+      "n": 2
+     },
+     {
+      "week": "2026-09-07",
+      "n": 3
+     },
+     {
+      "week": "2026-09-14",
+      "n": 5
+     },
+     {
+      "week": "2026-09-21",
+      "n": 3
+     },
+     {
+      "week": "2026-09-28",
+      "n": 5
+     },
+     {
+      "week": "2026-10-05",
+      "n": 2
+     },
+     {
+      "week": "2026-10-12",
+      "n": 4
+     },
+     {
+      "week": "2026-10-19",
+      "n": 5
+     },
+     {
+      "week": "2026-10-26",
+      "n": 2
+     },
+     {
+      "week": "2026-11-02",
+      "n": 5
+     },
+     {
+      "week": "2026-11-09",
+      "n": 3
+     },
+     {
+      "week": "2026-11-16",
+      "n": 4
+     },
+     {
+      "week": "2026-11-23",
+      "n": 0
+     }
+    ],
+    "wip": [
+     {
+      "id": 84,
+      "state": "Active",
+      "age": 4
+     },
+     {
+      "id": 85,
+      "state": "Active",
+      "age": 2
+     },
+     {
+      "id": 88,
+      "state": "Active",
+      "age": 2
+     }
+    ],
+    "sprints": [
+     {
+      "iteration": "Sprint 01",
+      "committed": 7,
+      "committed_done": 7,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 02",
+      "committed": 6,
+      "committed_done": 6,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 03",
+      "committed": 6,
+      "committed_done": 6,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 04",
+      "committed": 6,
+      "committed_done": 6,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 05",
+      "committed": 6,
+      "committed_done": 5,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 06",
+      "committed": 6,
+      "committed_done": 6,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 07",
+      "committed": 7,
+      "committed_done": 7,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 08",
+      "committed": 7,
+      "committed_done": 7,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 09",
+      "committed": 7,
+      "committed_done": 7,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 10",
+      "committed": 6,
+      "committed_done": 6,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 11",
+      "committed": 6,
+      "committed_done": 6,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 12",
+      "committed": 8,
+      "committed_done": 8,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 13",
+      "committed": 6,
+      "committed_done": 3,
+      "added": 1,
+      "in_progress": true
+     }
+    ]
+   }
+  },
+  {
+   "team": "チームB（途中で増える）",
+   "done": 140,
+   "cycle_days_p50": 5,
+   "cycle_days_p85": 7,
+   "throughput_recent_avg": 5.5,
+   "wip": 6,
+   "wip_oldest_days": 7,
+   "wip_over_p85": 0,
+   "commit_done_rate": 0.99,
+   "added_rate": 0.57,
+   "remaining": 7,
+   "forecast_weeks": {
+    "50": 2,
+    "85": 2,
+    "95": 3
+   },
+   "series": {
+    "cycle_days": [
+     4,
+     2,
+     4,
+     4,
+     6,
+     4,
+     4,
+     4,
+     4,
+     6,
+     4,
+     8,
+     4,
+     6,
+     3,
+     5,
+     4,
+     8,
+     8,
+     7,
+     5,
+     7,
+     8,
+     4,
+     3,
+     4,
+     4,
+     6,
+     7,
+     7,
+     9,
+     13,
+     3,
+     5,
+     6,
+     5,
+     3,
+     7,
+     5,
+     7,
+     3,
+     5,
+     4,
+     5,
+     5,
+     6,
+     4,
+     6,
+     8,
+     2,
+     5,
+     2,
+     4,
+     4,
+     6,
+     5,
+     3,
+     6,
+     4,
+     4,
+     4,
+     7,
+     3,
+     4,
+     5,
+     7,
+     4,
+     8,
+     10,
+     6,
+     7,
+     6,
+     4,
+     2,
+     3,
+     7,
+     5,
+     6,
+     5,
+     3,
+     8,
+     3,
+     4,
+     4,
+     4,
+     6,
+     8,
+     3,
+     5,
+     8,
+     5,
+     7,
+     9,
+     4,
+     5,
+     5,
+     9,
+     5,
+     10,
+     4,
+     5,
+     3,
+     14,
+     4,
+     3,
+     6,
+     3,
+     7,
+     6,
+     3,
+     5,
+     6,
+     11,
+     7,
+     5,
+     8,
+     3,
+     6,
+     12,
+     7,
+     6,
+     6,
+     8,
+     5,
+     7,
+     7,
+     7,
+     3,
+     5,
+     4,
+     6,
+     4,
+     5,
+     5,
+     7,
+     4,
+     5,
+     7,
+     7,
+     5
+    ],
+    "weekly_done": [
+     {
+      "week": "2026-06-01",
+      "n": 6
+     },
+     {
+      "week": "2026-06-08",
+      "n": 4
+     },
+     {
+      "week": "2026-06-15",
+      "n": 5
+     },
+     {
+      "week": "2026-06-22",
+      "n": 9
+     },
+     {
+      "week": "2026-06-29",
+      "n": 4
+     },
+     {
+      "week": "2026-07-06",
+      "n": 6
+     },
+     {
+      "week": "2026-07-13",
+      "n": 4
+     },
+     {
+      "week": "2026-07-20",
+      "n": 9
+     },
+     {
+      "week": "2026-07-27",
+      "n": 5
+     },
+     {
+      "week": "2026-08-03",
+      "n": 6
+     },
+     {
+      "week": "2026-08-10",
+      "n": 5
+     },
+     {
+      "week": "2026-08-17",
+      "n": 5
+     },
+     {
+      "week": "2026-08-24",
+      "n": 7
+     },
+     {
+      "week": "2026-08-31",
+      "n": 5
+     },
+     {
+      "week": "2026-09-07",
+      "n": 5
+     },
+     {
+      "week": "2026-09-14",
+      "n": 6
+     },
+     {
+      "week": "2026-09-21",
+      "n": 5
+     },
+     {
+      "week": "2026-09-28",
+      "n": 6
+     },
+     {
+      "week": "2026-10-05",
+      "n": 4
+     },
+     {
+      "week": "2026-10-12",
+      "n": 8
+     },
+     {
+      "week": "2026-10-19",
+      "n": 7
+     },
+     {
+      "week": "2026-10-26",
+      "n": 6
+     },
+     {
+      "week": "2026-11-02",
+      "n": 2
+     },
+     {
+      "week": "2026-11-09",
+      "n": 9
+     },
+     {
+      "week": "2026-11-16",
+      "n": 2
+     },
+     {
+      "week": "2026-11-23",
+      "n": 0
+     }
+    ],
+    "wip": [
+     {
+      "id": 233,
+      "state": "Resolved",
+      "age": 7
+     },
+     {
+      "id": 231,
+      "state": "Active",
+      "age": 5
+     },
+     {
+      "id": 234,
+      "state": "Active",
+      "age": 5
+     },
+     {
+      "id": 236,
+      "state": "Active",
+      "age": 3
+     },
+     {
+      "id": 232,
+      "state": "Active",
+      "age": 2
+     },
+     {
+      "id": 235,
+      "state": "Active",
+      "age": 2
+     }
+    ],
+    "sprints": [
+     {
+      "iteration": "Sprint 01",
+      "committed": 8,
+      "committed_done": 8,
+      "added": 5,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 02",
+      "committed": 8,
+      "committed_done": 8,
+      "added": 3,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 03",
+      "committed": 7,
+      "committed_done": 7,
+      "added": 5,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 04",
+      "committed": 8,
+      "committed_done": 8,
+      "added": 5,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 05",
+      "committed": 7,
+      "committed_done": 7,
+      "added": 3,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 06",
+      "committed": 8,
+      "committed_done": 8,
+      "added": 5,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 07",
+      "committed": 6,
+      "committed_done": 6,
+      "added": 3,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 08",
+      "committed": 7,
+      "committed_done": 7,
+      "added": 5,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 09",
+      "committed": 7,
+      "committed_done": 6,
+      "added": 4,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 10",
+      "committed": 8,
+      "committed_done": 8,
+      "added": 5,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 11",
+      "committed": 7,
+      "committed_done": 7,
+      "added": 3,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 12",
+      "committed": 8,
+      "committed_done": 8,
+      "added": 5,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 13",
+      "committed": 6,
+      "committed_done": 0,
+      "added": 1,
+      "in_progress": true
+     }
+    ]
+   }
+  },
+  {
+   "team": "チームC（滞留が多い）",
+   "done": 79,
+   "cycle_days_p50": 7,
+   "cycle_days_p85": 15,
+   "throughput_recent_avg": 3.4,
+   "wip": 6,
+   "wip_oldest_days": 8,
+   "wip_over_p85": 0,
+   "commit_done_rate": 0.72,
+   "added_rate": 0.07,
+   "remaining": 6,
+   "forecast_weeks": {
+    "50": 2,
+    "85": 3,
+    "95": 3
+   },
+   "series": {
+    "cycle_days": [
+     6,
+     7,
+     7,
+     18,
+     17,
+     17,
+     6,
+     8,
+     15,
+     16,
+     19,
+     5,
+     9,
+     8,
+     9,
+     9,
+     8,
+     5,
+     7,
+     5,
+     6,
+     6,
+     17,
+     4,
+     4,
+     7,
+     9,
+     8,
+     14,
+     5,
+     15,
+     7,
+     9,
+     7,
+     7,
+     12,
+     21,
+     9,
+     4,
+     7,
+     7,
+     9,
+     14,
+     5,
+     8,
+     6,
+     8,
+     8,
+     13,
+     12,
+     6,
+     6,
+     5,
+     6,
+     7,
+     7,
+     14,
+     5,
+     7,
+     6,
+     7,
+     14,
+     18,
+     19,
+     4,
+     5,
+     6,
+     9,
+     5,
+     16,
+     12,
+     5,
+     17,
+     8,
+     7,
+     5,
+     6,
+     15,
+     15
+    ],
+    "weekly_done": [
+     {
+      "week": "2026-06-01",
+      "n": 1
+     },
+     {
+      "week": "2026-06-08",
+      "n": 2
+     },
+     {
+      "week": "2026-06-15",
+      "n": 1
+     },
+     {
+      "week": "2026-06-22",
+      "n": 4
+     },
+     {
+      "week": "2026-06-29",
+      "n": 4
+     },
+     {
+      "week": "2026-07-06",
+      "n": 5
+     },
+     {
+      "week": "2026-07-13",
+      "n": 2
+     },
+     {
+      "week": "2026-07-20",
+      "n": 3
+     },
+     {
+      "week": "2026-07-27",
+      "n": 3
+     },
+     {
+      "week": "2026-08-03",
+      "n": 3
+     },
+     {
+      "week": "2026-08-10",
+      "n": 4
+     },
+     {
+      "week": "2026-08-17",
+      "n": 3
+     },
+     {
+      "week": "2026-08-24",
+      "n": 2
+     },
+     {
+      "week": "2026-08-31",
+      "n": 4
+     },
+     {
+      "week": "2026-09-07",
+      "n": 3
+     },
+     {
+      "week": "2026-09-14",
+      "n": 4
+     },
+     {
+      "week": "2026-09-21",
+      "n": 4
+     },
+     {
+      "week": "2026-09-28",
+      "n": 4
+     },
+     {
+      "week": "2026-10-05",
+      "n": 1
+     },
+     {
+      "week": "2026-10-12",
+      "n": 4
+     },
+     {
+      "week": "2026-10-19",
+      "n": 4
+     },
+     {
+      "week": "2026-10-26",
+      "n": 6
+     },
+     {
+      "week": "2026-11-02",
+      "n": 1
+     },
+     {
+      "week": "2026-11-09",
+      "n": 4
+     },
+     {
+      "week": "2026-11-16",
+      "n": 3
+     },
+     {
+      "week": "2026-11-23",
+      "n": 0
+     }
+    ],
+    "wip": [
+     {
+      "id": 321,
+      "state": "Resolved",
+      "age": 8
+     },
+     {
+      "id": 325,
+      "state": "Resolved",
+      "age": 8
+     },
+     {
+      "id": 323,
+      "state": "Resolved",
+      "age": 7
+     },
+     {
+      "id": 320,
+      "state": "Resolved",
+      "age": 6
+     },
+     {
+      "id": 324,
+      "state": "Active",
+      "age": 6
+     },
+     {
+      "id": 322,
+      "state": "Active",
+      "age": 4
+     }
+    ],
+    "sprints": [
+     {
+      "iteration": "Sprint 01",
+      "committed": 5,
+      "committed_done": 3,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 02",
+      "committed": 5,
+      "committed_done": 2,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 03",
+      "committed": 6,
+      "committed_done": 6,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 04",
+      "committed": 6,
+      "committed_done": 5,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 05",
+      "committed": 7,
+      "committed_done": 5,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 06",
+      "committed": 6,
+      "committed_done": 4,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 07",
+      "committed": 6,
+      "committed_done": 4,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 08",
+      "committed": 7,
+      "committed_done": 5,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 09",
+      "committed": 6,
+      "committed_done": 5,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 10",
+      "committed": 7,
+      "committed_done": 4,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 11",
+      "committed": 7,
+      "committed_done": 6,
+      "added": 0,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 12",
+      "committed": 6,
+      "committed_done": 4,
+      "added": 1,
+      "in_progress": false
+     },
+     {
+      "iteration": "Sprint 13",
+      "committed": 6,
+      "committed_done": 0,
+      "added": 0,
+      "in_progress": true
+     }
+    ]
+   }
+  }
+ ]
+}
