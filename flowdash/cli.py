@@ -31,6 +31,23 @@ def series(con: duckdb.DuckDBPyConnection, team: str) -> dict:
     }
 
 
+def write_items_csv(con: duckdb.DuckDBPyConnection, path: Path) -> None:
+    """作業項目1件 = 1行の CSV（画面の「自分のデータで試す」のひな形と見本を兼ねる）。"""
+    import csv
+    rows = con.execute("""
+        SELECT s.id, s.team, s.created_at, s.started_at, s.done_at,
+               p.iteration, p.sprint_start, p.sprint_end
+        FROM stg_items s LEFT JOIN sprint_periods p ON p.iteration = s.first_iteration
+        ORDER BY s.id""").fetchall()
+    fmt = lambda t: "" if t is None else t.strftime("%Y-%m-%dT%H:%M:%S")
+    path.parent.mkdir(exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["id", "team", "created", "started", "done", "sprint", "sprint_start", "sprint_end"])
+        for i, team, c, st, d, it, ss, se in rows:
+            w.writerow([i, team, fmt(c), fmt(st), fmt(d), (it or "").split("\\")[-1], fmt(ss), fmt(se)])
+
+
 def summarize(con: duckdb.DuckDBPyConnection) -> list[dict]:
     teams = [r[0] for r in con.execute("SELECT DISTINCT team FROM stg_items ORDER BY team").fetchall()]
     out = []
@@ -88,6 +105,7 @@ def main(argv: list[str] | None = None) -> None:
             json.dumps({"as_of": as_of.date().isoformat(), "recent_weeks": RECENT_WEEKS, "teams": summary},
                        ensure_ascii=False, indent=1),
             encoding="utf-8")
+        write_items_csv(con, web.parent / "public" / "sample.csv")
     print(f"時点 {as_of.date()}（版 {len(revisions)} 件）")
     for s in summary:
         f = s["forecast_weeks"]

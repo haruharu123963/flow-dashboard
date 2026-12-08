@@ -15,7 +15,7 @@ export type Team = {
   commit_done_rate: number
   added_rate: number
   remaining: number
-  forecast_weeks: Record<string, number>
+  forecast_weeks: Record<string, number> | null // 完了の実績が0件だけなら null
   series: { cycle_days: number[]; weekly_done: { week: string; n: number }[]; wip: Wip[]; sprints: Sprint[] }
 }
 export type Dashboard = { as_of: string; recent_weeks: number; teams: Team[] }
@@ -96,6 +96,7 @@ export function pct(r: number): string {
 /** 要点の1文 */
 export function headline(t: Team, asOf: string): string {
   if (t.remaining === 0) return '残りの作業はない'
+  if (!t.forecast_weeks) return `残り ${t.remaining} 件。直近の週に完了がなく、見通しは出せない`
   const w85 = t.forecast_weeks['85']
   const w50 = t.forecast_weeks['50']
   return `残り ${t.remaining} 件は、85% の確率で ${md(forecastDate(asOf, w85))} まで（${w85}週）、半々なら ${md(forecastDate(asOf, w50))} までに終わる見込み`

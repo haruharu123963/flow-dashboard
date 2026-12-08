@@ -120,3 +120,17 @@ td, th { white-space: normal; }
 @media (max-width: 480px) {
   th, td { padding: 8px 12px; }
 }
+
+.upload { border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; margin-top: 16px; }
+.upload[open] { padding-bottom: 16px; }
+.upload ol { margin: 0; padding-left: 24px; }
+.upload li { margin-bottom: 8px; }
+.upload a { color: var(--blue); }
+.file, .ghost {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 8px;
+  font: inherit; font-size: 14px; cursor: pointer; margin: 4px 8px 4px 0;
+}
+.file { background: var(--blue); color: var(--bg); font-weight: 700; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.ghost { background: var(--bg); color: var(--blue); border: 1px solid var(--blue); }

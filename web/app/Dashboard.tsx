@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import BarChart from './BarChart'
+import { buildDashboard, parseCsv } from '../lib/compute'
 import {
   STATUS_LABEL, addedStatus, closedCommitRate, commitStatus, forecastDate, headline, histogram, md, pct, sprintRate,
   wipStatus, type Dashboard as Data, type Status, type Team,
@@ -45,6 +46,8 @@ function Cards({ t }: { t: Team }) {
 }
 
 function Forecast({ t, asOf }: { t: Team; asOf: string }) {
+  const f = t.forecast_weeks
+  if (!f) return <p>直近の週に完了がなく、見通しは出せない</p>
   return (
     <div className="table-wrap">
       <table data-testid="forecast">
@@ -53,8 +56,8 @@ function Forecast({ t, asOf }: { t: Team; asOf: string }) {
           {(['50', '85', '95'] as const).map((p) => (
             <tr key={p}>
               <td>{p}%</td>
-              <td className="num">{t.forecast_weeks[p]}週</td>
-              <td>{md(forecastDate(asOf, t.forecast_weeks[p]))}</td>
+              <td className="num">{f[p]}週</td>
+              <td>{md(forecastDate(asOf, f[p]))}</td>
             </tr>
           ))}
         </tbody>
@@ -208,16 +211,63 @@ function Compare({ teams }: { teams: Team[] }) {
   )
 }
 
-export default function Dashboard({ data }: { data: Data }) {
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+
+/** 自分の CSV を読み込む。計算はブラウザの中だけで、ファイルはどこにも送らない */
+function Upload({ onLoad, onReset, mine }: { onLoad: (d: Data, name: string, notes: string[]) => void; onReset: () => void; mine: boolean }) {
+  const [msg, setMsg] = useState<string[]>([])
+  async function read(file: File) {
+    const { items, errors } = parseCsv(await file.text())
+    const { data, skipped } = buildDashboard(items)
+    if (!data) {
+      setMsg(['読み込めなかった', ...errors, ...skipped.map((s) => `飛ばしたチーム: ${s}`)])
+      return
+    }
+    const notes = [
+      `${items.length}件を読み込んだ`,
+      ...(errors.length ? [`飛ばした行: ${errors.join(' / ')}`] : []),
+      ...skipped.map((s) => `飛ばしたチーム: ${s}`),
+    ]
+    setMsg(notes)
+    onLoad(data, file.name, notes)
+  }
+  return (
+    <details className="upload" data-testid="upload">
+      <summary>自分のデータで試す</summary>
+      <ol>
+        <li><a href={`${BASE}/sample.csv`} download="flow-dashboard-sample.csv" data-testid="template">ひな形の CSV</a> を落とし、同じ列で自分の作業項目を書く（1行 = 1件）</li>
+        <li>要る列は id・created・started・done。team と sprint・sprint_start・sprint_end はあれば使う</li>
+        <li>
+          <label className="file">
+            ファイルを選ぶ
+            <input type="file" accept=".csv,text/csv" data-testid="file" onChange={(e) => e.target.files?.[0] && read(e.target.files[0])} />
+          </label>
+          {mine && <button type="button" className="ghost" onClick={() => { setMsg([]); onReset() }}>見本に戻す</button>}
+        </li>
+      </ol>
+      <p className="sub">ファイルはこのブラウザの中だけで計算し、どこにも送らない。</p>
+      {msg.length > 0 && <ul className="sub" data-testid="upload-msg">{msg.map((m) => <li key={m}>{m}</li>)}</ul>}
+    </details>
+  )
+}
+
+export default function Dashboard({ data: sample }: { data: Data }) {
+  const [data, setData] = useState(sample)
+  const [source, setSource] = useState<string | null>(null)
   const [i, setI] = useState(0)
-  const t = data.teams[i]
+  const t = data.teams[Math.min(i, data.teams.length - 1)]
   return (
     <main>
       <h1>チームの流れ</h1>
-      <p className="sub">時点 {data.as_of}・架空のデータ</p>
+      <p className="sub" data-testid="source">時点 {data.as_of}・{source ? `あなたのデータ（${source}）` : '架空のデータ'}</p>
+      <Upload
+        mine={source !== null}
+        onLoad={(d, name) => { setData(d); setSource(name); setI(0) }}
+        onReset={() => { setData(sample); setSource(null); setI(0) }}
+      />
       <div className="tabs" role="group" aria-label="チーム">
         {data.teams.map((x, k) => (
-          <button key={x.team} aria-pressed={k === i} onClick={() => setI(k)} data-testid="team-tab">{x.team}</button>
+          <button key={x.team} aria-pressed={x.team === t.team} onClick={() => setI(k)} data-testid="team-tab">{x.team}</button>
         ))}
       </div>
       <p className="lead" data-testid="headline">{headline(t, data.as_of)}</p>

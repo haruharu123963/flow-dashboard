@@ -7,6 +7,7 @@ const basePath = process.env.NEXT_BASE_PATH || undefined
 const nextConfig: NextConfig = {
   output: 'export',
   basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath ?? '' }, // ひな形の CSV のリンクに使う
 }
 
 export default nextConfig
